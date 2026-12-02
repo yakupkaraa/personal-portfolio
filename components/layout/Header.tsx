@@ -19,7 +19,7 @@ interface HeaderProps {
   lang: Locale;
 }
 
-export default function Header({ lang }: HeaderProps) {
+function Header({ lang }: HeaderProps) {
   const dict = getDictionary(lang);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);

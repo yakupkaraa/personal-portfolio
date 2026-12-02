@@ -7,11 +7,6 @@ import { Locale, getDictionary } from "@/lib/i18n";
 const PILL =
   "border-border text-foreground hover:bg-accent hover:border-accent hover:text-accent-foreground";
 
-interface Skill {
-  label: string;
-  color: string;
-}
-
 interface SkillsSectionProps {
   lang: Locale;
 }
@@ -99,7 +94,7 @@ export function SkillsSection({ lang }: SkillsSectionProps) {
                 <div className="flex size-14 flex-none items-center justify-center rounded-full border border-border">
                   {icon}
                 </div>
-                <h3 className="text-2xl text-foreground">{title}</h3>
+                <h2 className="text-2xl text-foreground">{title}</h2>
               </div>
               <p className="mb-8 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
             </div>

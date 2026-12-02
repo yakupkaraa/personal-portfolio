@@ -13,7 +13,7 @@ interface FooterProps {
   lang: Locale;
 }
 
-export default function Footer({ lang }: FooterProps) {
+function Footer({ lang }: FooterProps) {
   const dict = getDictionary(lang);
   const year = new Date().getFullYear();
 
