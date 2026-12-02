@@ -19,6 +19,24 @@ interface HeaderProps {
   lang: Locale;
 }
 
+function LangSwitch({
+  lang,
+  onSwitch,
+  variant,
+  className,
+}: {
+  lang: Locale;
+  onSwitch: () => void;
+  variant: "pill" | "rail";
+  className: string;
+}) {
+  return (
+    <Button variant={variant} onClick={onSwitch} className={className}>
+      {lang === "en" ? "TR" : "EN"}
+    </Button>
+  );
+}
+
 function Header({ lang }: HeaderProps) {
   const dict = getDictionary(lang);
   const pathname = usePathname();
@@ -77,13 +95,12 @@ function Header({ lang }: HeaderProps) {
           </ul>
         </nav>
         <div className="flex flex-col items-center gap-2">
-          <Button
+          <LangSwitch
+            lang={lang}
+            onSwitch={switchLang}
             variant="rail"
-            onClick={switchLang}
             className="size-11 text-sm font-semibold"
-          >
-            {lang === "en" ? "TR" : "EN"}
-          </Button>
+          />
           <ThemeToggle className="size-11 bg-transparent shadow-none ring-0 hover:bg-[#14161F]/5 dark:bg-transparent dark:text-[#F4EFE8] dark:hover:bg-white/10 sm:size-11" />
         </div>
       </aside>
@@ -95,13 +112,12 @@ function Header({ lang }: HeaderProps) {
         )}
       >
         <div className="flex items-center gap-2 sm:gap-2.5 md:hidden">
-          <Button
+          <LangSwitch
+            lang={lang}
+            onSwitch={switchLang}
             variant="pill"
-            onClick={switchLang}
             className="h-12 px-4 text-sm font-semibold sm:h-14 sm:px-5"
-          >
-            {lang === 'en' ? 'TR' : 'EN'}
-          </Button>
+          />
           <ThemeToggle />
           <Button
             variant="pill"
