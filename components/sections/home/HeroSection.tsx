@@ -49,6 +49,22 @@ export function HeroSection({ lang }: HeroSectionProps) {
 
   return (
     <section id="home">
+      {/* LCP image: React hoists these to <head> so the request starts with the HTML.
+          Only the scheme the visitor's OS prefers is fetched early. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/img/hero-day.svg"
+        fetchPriority="high"
+        media="(prefers-color-scheme: light)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/img/hero-night.svg"
+        fetchPriority="high"
+        media="(prefers-color-scheme: dark)"
+      />
       {/* Scene */}
       <m.div {...fadeUp(0)} className="relative mb-11">
         <div

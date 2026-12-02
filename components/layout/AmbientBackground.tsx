@@ -103,6 +103,21 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-clip rounded-[inherit]"
     >
+      {/* Hoisted to <head>: the backdrop can be the LCP element, so start its request with the HTML. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/img/bg-day.svg"
+        fetchPriority="high"
+        media="(prefers-color-scheme: light)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/img/bg-night.svg"
+        fetchPriority="high"
+        media="(prefers-color-scheme: dark)"
+      />
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <div className="absolute inset-0 dark:hidden [background:radial-gradient(900px_520px_at_100%_0%,rgba(244,194,138,0.30),transparent_70%),radial-gradient(700px_480px_at_0%_38%,rgba(255,226,190,0.32),transparent_70%),radial-gradient(800px_520px_at_100%_72%,rgba(244,194,138,0.20),transparent_70%)]" />
         {/* CSS backgrounds: the hidden theme's SVG is never downloaded (display:none). */}
