@@ -17,6 +17,10 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Portfolio-specific: cream floating pill (header / theme toggle).
+        pill: "cursor-pointer rounded-full border-0 bg-[#FFFBF4] bg-clip-border text-[#14161F] shadow-sm ring-1 ring-[#14161F]/10 transition-opacity hover:opacity-90 active:not-aria-[haspopup]:translate-y-0",
+        // Portfolio-specific: transparent round button inside the desktop rail.
+        rail: "cursor-pointer rounded-full border-0 bg-clip-border text-[#14161F] transition-colors hover:bg-[#14161F]/5 dark:text-[#F4EFE8] dark:hover:bg-white/10 active:not-aria-[haspopup]:translate-y-0",
       },
       size: {
         default:

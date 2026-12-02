@@ -3,21 +3,21 @@
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   return (
-    <button
+    <Button
+      variant="pill"
+      size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
-      className={cn(
-        "flex size-12 sm:size-14 items-center justify-center rounded-full bg-[#FFFBF4] ring-1 ring-[#14161F]/10 shadow-sm text-[#14161F] transition-opacity hover:opacity-90 cursor-pointer",
-        className
-      )}
+      className={cn("size-12 sm:size-14", className)}
     >
-      {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-    </button>
+      {isDark ? <Sun className="size-5" /> : <Moon className="size-5" />}
+    </Button>
   );
 }

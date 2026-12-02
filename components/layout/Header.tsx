@@ -8,6 +8,7 @@ import { m, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Menu, X, Home, Code2, LayoutGrid } from "lucide-react";
 import { Locale, getDictionary } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 const ThemeToggle = dynamic(
   () => import("./ThemeToggle").then((mod) => mod.ThemeToggle),
@@ -76,12 +77,13 @@ export default function Header({ lang }: HeaderProps) {
           </ul>
         </nav>
         <div className="flex flex-col items-center gap-2">
-          <button
+          <Button
+            variant="rail"
             onClick={switchLang}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full text-sm font-semibold text-[#14161F] transition-colors hover:bg-[#14161F]/5 dark:text-[#F4EFE8] dark:hover:bg-white/10"
+            className="size-11 text-sm font-semibold"
           >
             {lang === "en" ? "TR" : "EN"}
-          </button>
+          </Button>
           <ThemeToggle className="size-11 bg-transparent shadow-none ring-0 hover:bg-[#14161F]/5 dark:bg-transparent dark:text-[#F4EFE8] dark:hover:bg-white/10 sm:size-11" />
         </div>
       </aside>
@@ -93,20 +95,23 @@ export default function Header({ lang }: HeaderProps) {
         )}
       >
         <div className="flex items-center gap-2 sm:gap-2.5 md:hidden">
-          <button
+          <Button
+            variant="pill"
             onClick={switchLang}
-            className="h-12 sm:h-14 rounded-full bg-[#FFFBF4] ring-1 ring-[#14161F]/10 shadow-sm px-4 sm:px-5 text-sm font-semibold text-[#14161F] transition-opacity hover:opacity-90 cursor-pointer"
+            className="h-12 px-4 text-sm font-semibold sm:h-14 sm:px-5"
           >
             {lang === 'en' ? 'TR' : 'EN'}
-          </button>
+          </Button>
           <ThemeToggle />
-          <button
-            className="flex size-12 items-center justify-center rounded-full bg-[#FFFBF4] ring-1 ring-[#14161F]/10 shadow-sm text-[#14161F] transition-opacity hover:opacity-90 cursor-pointer"
+          <Button
+            variant="pill"
+            size="icon"
+            className="size-12"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
         </div>
       </div>
 
