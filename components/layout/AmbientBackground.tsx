@@ -105,10 +105,9 @@ export function AmbientBackground() {
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <div className="absolute inset-0 dark:hidden [background:radial-gradient(900px_520px_at_100%_0%,rgba(244,194,138,0.30),transparent_70%),radial-gradient(700px_480px_at_0%_38%,rgba(255,226,190,0.32),transparent_70%),radial-gradient(800px_520px_at_100%_72%,rgba(244,194,138,0.20),transparent_70%)]" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/bg-day.svg" alt="" className="absolute inset-0 h-full w-full dark:hidden" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/bg-night.svg" alt="" className="absolute inset-0 hidden h-full w-full dark:block" />
+        {/* CSS backgrounds: the hidden theme's SVG is never downloaded (display:none). */}
+        <div className="absolute inset-0 bg-[url('/img/bg-day.svg')] bg-[length:100%_100%] dark:hidden" />
+        <div className="absolute inset-0 hidden bg-[url('/img/bg-night.svg')] bg-[length:100%_100%] dark:block" />
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
         {/* Light: a few orbiting planets (rings are in bg-day.svg) */}

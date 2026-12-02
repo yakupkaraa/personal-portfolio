@@ -57,17 +57,13 @@ export function HeroSection({ lang }: HeroSectionProps) {
         >
           {sceneVisible && (
             <>
-          <img
-            src="/img/hero-day.svg"
-            alt=""
+          <div
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover dark:hidden"
+            className="absolute inset-0 bg-[url('/img/hero-day.svg')] bg-cover bg-center dark:hidden"
           />
-          <img
-            src="/img/hero-night.svg"
-            alt=""
+          <div
             aria-hidden="true"
-            className="absolute inset-0 hidden h-full w-full object-cover dark:block"
+            className="absolute inset-0 hidden bg-[url('/img/hero-night.svg')] bg-cover bg-center dark:block"
           />
             </>
           )}

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Analytics } from "@vercel/analytics/next";
+import { locales } from "@/lib/i18n";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -19,6 +20,13 @@ const inter = Inter({
   variable: "--font-inter",
   weight: ["400", "500", "600"],
 });
+
+// Pre-render every locale at build time; any other `[lang]` value is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 
 export const metadata: Metadata = {
   title: "Yakup Kara | Frontend Developer",
